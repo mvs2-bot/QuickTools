@@ -55,8 +55,7 @@ REGION = {
                  'palau', 'papuaneuguinea', 'salomonen', 'samoa', 'tonga', 'tuvalu', 'vanuatu'],
 }
 
-THEME_BOOT = ("<script>(function(){try{if(localStorage.getItem('qt_theme_v1')==='dark')"
-              "document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>")
+THEME_BOOT = ("<script>(function(){try{var L=localStorage,t=L.getItem('overall-theme'),o=L.getItem('qt_theme_v1');if(o!==null){if(!t&&(o==='dark'||o==='light'))L.setItem('overall-theme',t=o);L.removeItem('qt_theme_v1');}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>")
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
@@ -265,7 +264,7 @@ def overview_index(countries):
   </div>
   <script>
   (function () {{
-    const KEY = 'qt_theme_v1';
+    const KEY = 'overall-theme';
     /* Sprache DE/EN (gleiche Einstellung wie auf den Länderseiten) */
     let EN = false; try {{ EN = localStorage.getItem('qt_lang_v1') === 'en'; }} catch (e) {{}}
     const UI = {{ title: 'Holiday Quick Tools', sub: 'Phrases, currency, GPS &amp; emergency info', calc: 'Calculator', phr: 'Phrases',

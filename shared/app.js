@@ -42,7 +42,7 @@
   const noEmo = s => String(s || '').replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u, '');   // Emoji am Anfang weg (Symbol kommt aus dem Sprite)
   const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
   const KEY = 'qt_' + C.slug + '_';            // eigener Speicher-Bereich je Land
-  const THEME_KEY = 'qt_theme_v1';             // Hell/Dunkel gilt für alle Länder
+  const THEME_KEY = 'overall-theme';           // Hell/Dunkel gilt für alle mvs2-Apps (alter Schlüssel qt_theme_v1 wird im Kopf übernommen)
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
