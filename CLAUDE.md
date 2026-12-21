@@ -8,7 +8,7 @@ Sprache in UI, Kommentaren und Commits: Deutsch. Ausführliche Beschreibung: `RE
 - **Git: immer direkt auf `main`** (vorher `git pull --rebase`), keine Feature-Branches, keine Pull Requests, nie Force-Push.
 - Nicht das ganze Repo einlesen: per `grep -n` gezielt die betroffene Stelle öffnen.
 - Vor dem Push selbst prüfen: JS-Syntax (`node --check`, Inline-Skripte), IDs/Referenzen, Hell + Dunkel, alle drei Anzeigearten.
-- **Bei Änderungen an gecachten Dateien die Version in `sw.js` hochzählen** (`qt-vN-` in **allen** `sw.js` (Übersicht + jedes Land) gleich hochzählen, z. B. `sed -i "s/qt-v5-/qt-v6-/" sw.js */sw.js`).
+- **Bei Änderungen an gecachten Dateien die Version in `sw.js` hochzählen** (`qt-vN-` in **allen** `sw.js` (Übersicht + jedes Land) gleich hochzählen, z. B. `sed -i "s/qt-v6-/qt-v7-/" sw.js */sw.js`).
 - Bei Änderung an Architektur oder Dateistruktur diese Datei im selben Commit anpassen (max. 150 Zeilen).
 - Keine Secrets. Keine Schlüssel oder privaten Daten im Repo.
 
@@ -18,9 +18,9 @@ Sprache in UI, Kommentaren und Commits: Deutsch. Ausführliche Beschreibung: `RE
 | `shared/app.js` | Aufbau und alle Funktionen – wirkt in allen Ländern |
 | `shared/style.css` | Design inkl. Farb-Variablen – wirkt in allen Ländern |
 | `shared/icons.js`, `shared/i18n-en.js` | Linien-Symbole, englische Texte für alle |
-| `shared/ios-nav.js` | **Kopie** aus `mvs2-bot.github.io/shared/` – nur dort ändern, dann kopieren |
+| `/shared/ios-nav.js` | zentral aus `mvs2-bot.github.io/shared/` (lädt `shared/app.js`; in jedem `sw.js` unter `FILES`), keine Kopie mehr |
 | `<land>/data.js`, `<land>/en.js` | Inhalte je Land (von Hand) |
-| `<land>/index.html`, `manifest.json`, `sw.js`, `icon.svg` | erzeugt von `tools/neues_land.py`, nicht von Hand bearbeiten |
+| `<land>/index.html`, `manifest.json`, `sw.js`, `icon.svg` | erzeugt von `tools/neues_land.py`, nicht von Hand bearbeiten. **Achtung:** die Vorlagen im Skript sind älter als die Dateien (SW ohne `qt-vN-`, ohne `/shared/ios-nav.js`, anderes Theme); vor dem nächsten Lauf Skript an den Stand der Länderdateien angleichen |
 | `index.html` (Wurzel) | Übersicht mit Weltkarte (erzeugt) |
 | `tools/` | `neues_land.py`, `en_aufteilen.js`, Vorlage `weiterleitung.html` |
 
