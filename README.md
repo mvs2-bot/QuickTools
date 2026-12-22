@@ -37,6 +37,8 @@ QuickTools/
 **Währung:** In `data.js` steht `currency: null` → Euro-Land, kein Rechner, Startseite = Phrasen.
 Mit `currency: { code: 'CHF', symbol: 'Fr.', name: 'Schweizer Franken' }` erscheint der Rechner als erster Tab. Der zuletzt geladene Kurs wird auf dem Gerät gespeichert, beim Öffnen sofort angezeigt (auch offline) und mit Datum versehen („Kurs vom 12.01.“); ist er älter als 7 Tage, erscheint ein Warnhinweis.
 
+**Rechnung teilen** (Trinkgeld, Personen, Betrag pro Kopf, mit Euro-Umrechnung) steht beim Rechner, in Euro-Ländern unter „Infos“.
+
 **Uhren-Leiste** erscheint automatisch nur, wenn das Land eine andere Uhrzeit als Deutschland hat.
 
 **Optionale Felder in `data.js`:** `embassy: null` blendet den Botschafts-Block aus (z. B. Deutschland), `rulesTitle` / `rulesNote` ändern Überschrift und Hinweis der Regeln-Box, `aaLabel` den Text des Link-Buttons. `status` (Box „🌐 Status & Anerkennung“, z. B. bei Taiwan, Kosovo oder Palästina) ist eine Liste wie `rules`. `car` und `bike` (Box „🚦 Verkehrsregeln“) sowie `substances` (Box „🍺 Alkohol, Tabak & Drogen“) sind Listen wie `rules` – fehlen sie, wird die jeweilige Box bzw. Unterüberschrift einfach weggelassen. Bei Orten in einer anderen Zeitzone als dem Rest des Landes als 4. Wert die Zeitzone angeben, z. B. `['Ponta Delgada (Azoren)', 37.74, -25.68, 'Atlantic/Azores']`.
@@ -89,6 +91,6 @@ Auf dem Handy die **Übersicht** installieren. Sie umfasst alle Länder, die sic
 
 ## Speicher im Browser
 
-Alle Seiten liegen unter derselben Adresse `mvs2-bot.github.io` und teilen sich den Browserspeicher. Deshalb nutzt jedes Land eigene Schlüssel (`qt_<land>_fx_v1` für den letzten Wechselkurs). Hell/Dunkel (`qt_theme_v1`) gilt absichtlich für alle Länder gemeinsam.
+Alle Seiten liegen unter derselben Adresse `mvs2-bot.github.io` und teilen sich den Browserspeicher. Deshalb nutzt jedes Land eigene Schlüssel (`qt_<land>_fx_v1` für den letzten Wechselkurs). Hell/Dunkel (`overall-theme`), angeheftete (`qt_pins_v1`, Stern auf der Länderseite) und zuletzt geöffnete Länder (`qt_recent_v1`) gelten für alle gemeinsam; die Übersicht zeigt beide oben unter „Deine Länder“.
 
 Wechselkurse: open.er-api.com · Notruf- & Botschaftsdaten: Auswärtiges Amt (Stand Oktober 2026; die 148 im Oktober 2026 neu ergänzten Länder sind noch nicht einzeln gegen die AA-Seiten geprüft) – vor der Reise kurz gegenprüfen.
