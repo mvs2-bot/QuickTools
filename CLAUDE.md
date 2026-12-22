@@ -27,6 +27,7 @@ Sprache in UI, Kommentaren und Commits: Deutsch. Ausführliche Beschreibung: `RE
 ## Hinweise
 - Nur 4 Dateien in `shared/` ändern Design und Funktion aller Länder; nie 197 Länder-Ordner einzeln anfassen.
 - „Deine Länder“ (`#mine`) steht von Hand in `index.html`; bei einem neuen Lauf von `neues_land.py` mitnehmen.
+- Reisekasse: `localStorage['qt_<slug>_trip_v1']` und `…budget_v1`; der Euro-Wert `e` wird mit dem Kurs beim Eintragen festgehalten.
 - In `data.js` Texte in `'…'` ohne `'` (sonst `"…"`).
 
 ## Design

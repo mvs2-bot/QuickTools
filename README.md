@@ -37,7 +37,7 @@ QuickTools/
 **Währung:** In `data.js` steht `currency: null` → Euro-Land, kein Rechner, Startseite = Phrasen.
 Mit `currency: { code: 'CHF', symbol: 'Fr.', name: 'Schweizer Franken' }` erscheint der Rechner als erster Tab. Der zuletzt geladene Kurs wird auf dem Gerät gespeichert, beim Öffnen sofort angezeigt (auch offline) und mit Datum versehen („Kurs vom 12.01.“); ist er älter als 7 Tage, erscheint ein Warnhinweis.
 
-**Rechnung teilen** (Trinkgeld, Personen, Betrag pro Kopf, mit Euro-Umrechnung) steht beim Rechner, in Euro-Ländern unter „Infos“.
+**Rechnung teilen** (Trinkgeld, Personen, Betrag pro Kopf, mit Euro-Umrechnung) steht beim Rechner, in Euro-Ländern unter „Infos“. Darunter die **Reisekasse** (Ausgaben in Landeswährung oder Euro, Summe, Schnitt pro Tag, Budget; je Land nur auf dem Gerät gespeichert) und **Einheiten umrechnen** (°C/°F, km/Meilen, kg/Pfund, bar/psi …).
 
 **Uhren-Leiste** erscheint automatisch nur, wenn das Land eine andere Uhrzeit als Deutschland hat.
 
