@@ -25,7 +25,6 @@ window.QT = {
       {"de": "Hilfe! Es ist ein Notfall!", "local": "کمک! حالت اضطراری است!", "phonetic": "ko-MAK! ha-LA-te ez-te-ra-RI ast"}
     ]},
     { title: "🇦🇫 Paschtu", lang: "ps-AF", items: [
-      {"de": "Hallo / Guten Tag", "local": "السلام علیکم", "phonetic": "as-sa-LAM a-lei-KUM"},
       {"de": "Danke", "local": "مننه", "phonetic": "MA-na-na"},
       {"de": "Wie geht’s?", "local": "ته څنګه یې؟", "phonetic": "ta TSAN-ga ye"},
       {"de": "Auf Wiedersehen", "local": "د خدای په امان", "phonetic": "da chu-DAI pa a-MAN"}

@@ -327,6 +327,9 @@
     e.stopPropagation();
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
   });
+  // Wechsel in einem anderen Tab bzw. am Gerät (solange nichts gewählt ist) übernehmen
+  window.addEventListener('storage', e => { if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue, false); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!store.get(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light', false); });
 
   /* ---------- Sprache umschalten (Seite wird neu aufgebaut) ---------- */
   document.querySelectorAll('.lang-toggle').forEach(b => b.onclick = e => {
@@ -599,6 +602,11 @@
       $('#fxTableBody').innerHTML = AMOUNTS.map(eur =>
         `<tr><td>${nf(eur, 0)}</td><td>${rates ? nf(eur * rates[fx.code], C.currency.tableDecimals == null ? 1 : C.currency.tableDecimals) : '–'}</td></tr>`).join('');
     }
+    // Schwache Währungen: Kurs je 1.000 bzw. 1.000.000 zeigen, sonst stünde dort 0,00
+    function rateText(rate, from, to) {
+      const n = rate >= 0.01 ? 1 : rate >= 0.00001 ? 1000 : 1000000;
+      return `${nf(n, 0)} ${from} = ${nf(n * rate, 2, 4)} ${to}`;
+    }
     function calc() {
       const out = $('#fxResult'), fromLine = $('#fxFromLine'), rateLine = $('#fxResultLbl');
       const from = $('#fxFrom').value, to = $('#fxTo').value;
@@ -608,7 +616,7 @@
       const rate = rates[to] / rates[from];
       fromLine.textContent = `${nf(amount, 2)} ${from} (${names[from]})`;
       out.textContent = `${nf(amount * rate, 2)} ${to}`;
-      rateLine.textContent = `${names[to]} · ${T.rateWord}: 1 ${from} = ${nf(rate, 2, 4)} ${to}${manual ? T.ownRateSuffix : ' · ' + T.rateFrom.replace('{d}', shortDate())}`;
+      rateLine.textContent = `${names[to]} · ${T.rateWord}: ${rateText(rate, from, to)}${manual ? T.ownRateSuffix : ' · ' + T.rateFrom.replace('{d}', shortDate())}`;
     }
     $('#fxAmount').oninput = calc;
     $('#fxFrom').onchange = calc;

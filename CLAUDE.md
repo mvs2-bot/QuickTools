@@ -20,7 +20,7 @@ Sprache in UI, Kommentaren und Commits: Deutsch. Ausführliche Beschreibung: `RE
 | `shared/icons.js`, `shared/i18n-en.js` | Linien-Symbole, englische Texte für alle |
 | `/shared/ios-nav.js` | zentral aus `mvs2-bot.github.io/shared/` (lädt `shared/app.js`; in jedem `sw.js` unter `FILES`), keine Kopie mehr |
 | `<land>/data.js`, `<land>/en.js` | Inhalte je Land (von Hand) |
-| `<land>/index.html`, `manifest.json`, `sw.js`, `icon.svg` | erzeugt von `tools/neues_land.py`, nicht von Hand bearbeiten. **Achtung:** die Vorlagen im Skript sind älter als die Dateien (SW ohne `qt-vN-` und ohne `/shared/ios-nav.js`, Markup älter); vor dem nächsten Lauf Skript an den Stand der Länderdateien angleichen |
+| `<land>/index.html`, `manifest.json`, `sw.js`, `icon.svg`, `apple-touch-icon.png` (180 px aus `icon.svg`, randlos) | erzeugt von `tools/neues_land.py`, nicht von Hand bearbeiten. **Achtung:** die Vorlagen im Skript sind älter als die Dateien (SW ohne `qt-vN-` und ohne `/shared/ios-nav.js`, Markup älter, ohne `apple-touch-icon.png`); vor dem nächsten Lauf Skript an den Stand der Länderdateien angleichen |
 | `index.html` (Wurzel) | Übersicht mit Weltkarte (erzeugt) |
 | `tools/` | `neues_land.py`, `en_aufteilen.js`, Vorlage `weiterleitung.html` |
 
